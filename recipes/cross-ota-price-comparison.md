@@ -2,7 +2,7 @@
 
 # Multi-source price comparison → cheapest-rate report
 
-Given a property (or a search) plus dates and occupancy, fetch prices across booking platforms and produce a cheapest-rate report — the trusted, ToS-clean replacement for the fragile "hotel price comparison via scraping" templates. It calls the flagship cross-OTA endpoint, sorts every offer, picks the cheapest, and computes the savings against the StayingAPI-computed median.
+Given a property (or a search) plus dates and occupancy, fetch prices across booking platforms and produce a cheapest-rate report, a replacement for the fragile "hotel price comparison via scraping" templates. It calls the flagship cross-OTA endpoint, sorts every offer, picks the cheapest, and computes the savings against the StayingAPI-computed median.
 
 ## How it works
 
