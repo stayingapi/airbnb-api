@@ -7,7 +7,7 @@ Owners and property managers watch a fixed set of listings — their own units, 
 ## How it works
 
 1. **List the portfolio and the dates** — Set your saved listings as "platform:listingId" pairs plus the check-in / check-out to price against. A Code node fans the set out into one item per listing.
-2. **Pull detail, price and reviews per listing** — For each listing the pipeline calls GET /v1/listing/{platform}/{id} (name, amenities, and the rating where the platform gives it; Booking.com listing detail has none today, /v1/search has it), GET /v1/price (a real nightly + total for your dates) and GET /v1/reviews (the latest few).
+2. **Pull detail, price and reviews per listing** — For each listing the pipeline calls GET /v1/listing/{platform}/{id} (name, amenities, and the guest rating when the platform shows one), GET /v1/price (a real nightly + total for your dates) and GET /v1/reviews (the latest few).
 3. **Consolidate into one digest** — A Code node correlates the three responses per listing, computes the portfolio median nightly, and formats one report — price, rating and recent-review count per listing.
 4. **Deliver daily** — Post the digest to Slack or email, or append rows to a Google Sheet / BI feed for tracking over time. Runs on a daily schedule.
 
