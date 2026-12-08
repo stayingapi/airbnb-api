@@ -9,7 +9,7 @@ if not key:
 resp = requests.get(
     "https://api.stayingapi.com/v1/search",
     headers={"Authorization": f"Bearer {key}"},
-    params={"location": "Split, HR", "platforms": "airbnb", "limit": 5},
+    params={"location": "Split, Croatia", "platforms": "airbnb", "limit": 5},
     timeout=60,
 )
 resp.raise_for_status()

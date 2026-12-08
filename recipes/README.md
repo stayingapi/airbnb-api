@@ -12,6 +12,6 @@ Ready-made automations you can run on airbnb data — each ships as an importabl
 - [New-inventory monitor → CRM lead feed](./new-inventory-lead-gen.md) — Re-run a saved search on a schedule, diff it against the last run, and sync only the newly-listed properties into a CRM or Sheet as leads.
 - [Review-intelligence digest → weekly reputation report](./review-intelligence-digest.md) — Pull normalized reviews for a property on a schedule and deliver a weekly digest — average rating, recurring themes, and the latest complaints to act on.
 - [Competitor rate & availability benchmark → report](./comp-set-benchmark.md) — Benchmark your listing’s rate and availability against a defined comp-set and get a weekly position report.
-- [Booking-ready cheapest-link resolver](./cheapest-link-resolver.md) — Resolve a property + dates to the single cheapest bookable link (with price and OTA) as clean JSON — for a concierge bot, a "book now" button, or an internal tool.
+- [Booking-ready cheapest-link resolver](./cheapest-link-resolver.md) — Resolve a property + dates to the single cheapest booking link (with price and OTA) as clean JSON, for a concierge bot, a "book now" button, or an internal tool.
 - [Event / peak-date demand radar](./event-radar.md) — Watch supply and prices around an event or peak date-window in a city and get alerted when demand tightens.
-- [Portfolio price & occupancy feed](./portfolio-feed.md) — A daily digest across a saved set of listings — price, rating and recent reviews per listing in one report.
+- [Portfolio price, rating & reviews feed](./portfolio-feed.md) — A daily digest across a saved set of listings — price, rating and recent reviews per listing in one report.

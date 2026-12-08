@@ -4,7 +4,7 @@ const KEY = process.env.STAYINGAPI_KEY;
 if (!KEY) { console.error("Set STAYINGAPI_KEY=stay_..."); process.exit(1); }
 
 const url = new URL("https://api.stayingapi.com/v1/search");
-url.searchParams.set("location", "Split, HR");
+url.searchParams.set("location", "Split, Croatia");
 url.searchParams.set("platforms", "airbnb");
 url.searchParams.set("limit", "5");
 

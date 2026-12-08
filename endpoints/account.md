@@ -4,7 +4,7 @@
 
 Check your plan, credit balance and rate limit — programmatically.
 
-Programmatic account introspection for the authenticated key: credit balance, plan (code / name / subscription status), key environment (live | sandbox) and the per-plan rate limit (requests per minute). Works for both live and sandbox keys, is read-only, synchronous and free — use it to check your balance from code instead of inferring it from meta.creditsCharged on each call.
+Programmatic account introspection for the authenticated key: credit balance, active held/reserved credits, plan (code / name / subscription status), key environment (live | sandbox) and the per-plan rate limit (requests per minute). Works for both live and sandbox keys, is read-only, synchronous and free — use it to check your available balance from code instead of inferring it from meta.creditsCharged on each call.
 
 ## Example — airbnb
 
@@ -25,7 +25,7 @@ None — authenticate with your bearer key; the response describes the account t
   "data": {
     "plan": { "code": "free", "name": "Free / Sandbox", "status": "active" },
     "key": { "env": "sandbox" },
-    "credits": { "balance": 300 },
+    "credits": { "balance": 300, "available": 300, "held": 0, "expiringSoon": 0 },
     "rateLimit": { "requestsPerMinute": 30 }
   }
 }

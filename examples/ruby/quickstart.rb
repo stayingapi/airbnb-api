@@ -6,7 +6,7 @@ require "uri"
 
 key = ENV["STAYINGAPI_KEY"] or abort("Set STAYINGAPI_KEY=stay_...")
 uri = URI("https://api.stayingapi.com/v1/search")
-uri.query = URI.encode_www_form(location: "Split, HR", platforms: "airbnb", limit: 5)
+uri.query = URI.encode_www_form(location: "Split, Croatia", platforms: "airbnb", limit: 5)
 req = Net::HTTP::Get.new(uri)
 req["Authorization"] = "Bearer #{key}"
 res = Net::HTTP.start(uri.host, uri.port, use_ssl: true) { |h| h.request(req) }

@@ -4,14 +4,14 @@
 
 Cross-OTA price comparison for one property — the flagship endpoint.
 
-Compare the price of one property across booking platforms in a single call, resolved through the Google Hotels backbone. The response carries the offers plus StayingAPI-computed min and median as first-class fields, so you can read the cheapest and typical cross-OTA price without re-deriving them. No cross-platform short-term-rental price-comparison API exists elsewhere — this is the wedge.
+Rate-shop one property in a single call. TWO MODES, one response shape. GOOGLE MODE (name / location / googleHotelId) resolves the property through the Google Hotels backbone — you need no ids, but coverage varies: some properties resolve to several OTA offers, others to a single aggregated-lowest offer (then offers has one entry, min equals median, and the entry may be a direct-supplier rate rather than an OTA). Read offers.length before presenting a google-mode result as a multi-platform comparison — the schema does not guarantee more than one. DIRECT MODE (listings=) removes that uncertainty: you supply 2-6 platform:listingId pairs you already know are the same property, and we run a real price call on each one in parallel, so you get exactly the platforms you asked for, each a live quote for your dates and occupancy. Both modes carry StayingAPI-computed min and median as first-class fields.
 
 ## Example — airbnb
 
 ```bash
 curl -s "https://api.stayingapi.com/v1/v1/price-compare" \
   -G \
-  --data-urlencode "location=Split, HR" \
+  --data-urlencode "location=Split, Croatia" \
   --data-urlencode "name=Villa Dalmatia Split" \
   -H "Authorization: Bearer $STAYINGAPI_KEY"
 ```
@@ -20,9 +20,10 @@ curl -s "https://api.stayingapi.com/v1/v1/price-compare" \
 
 | Parameter | In | Type | Required | Notes |
 |---|---|---|---|---|
-| `name` | query | string | One of | Property name to resolve. |
-| `googleHotelId` | query | string | One of | Precise Google Hotels id. |
-| `location` | query | string | One of | Disambiguating place / "lat,lng". |
+| `listings` | query | string[] | One of | DIRECT MODE. 2-6 comma-separated (or repeated) platform:listingId pairs for the SAME property, e.g. airbnb:12345,booking:co/casa-de-alba. Split on the FIRST colon, so a full listing URL works as the id. Mutually exclusive with name / location / googleHotelId. |
+| `name` | query | string | One of | GOOGLE MODE. Property name to resolve. |
+| `googleHotelId` | query | string | One of | GOOGLE MODE. Precise Google Hotels id. |
+| `location` | query | string | One of | GOOGLE MODE. Disambiguating place / "lat,lng". |
 | `checkIn` | query | date | Yes | YYYY-MM-DD; not in the past. |
 | `checkOut` | query | date | Yes | Must be after checkIn. |
 | `adults` | query | integer | No | ≥ 1. |
@@ -50,9 +51,9 @@ curl -s "https://api.stayingapi.com/v1/v1/price-compare" \
     "requestId": "req_pc…",
     "platforms": ["google"],
     "cached": false, "partial": false,
-    "creditsCharged": 22, "currency": "EUR", "pagination": null,
+    "creditsCharged": 30, "currency": "EUR", "pagination": null,
     "platformResults": [
-      { "platform": "google", "status": "ok", "creditsCharged": 22, "cached": false, "count": 1 }
+      { "platform": "google", "status": "ok", "creditsCharged": 30, "cached": false, "count": 1 }
     ],
     "warnings": []
   }

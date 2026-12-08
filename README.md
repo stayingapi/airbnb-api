@@ -18,7 +18,7 @@ Search live Airbnb stays with one HTTPS call — a bearer token, no SDK, no part
 
 ```bash
 curl -s "https://api.stayingapi.com/v1/search" \
-  -G --data-urlencode "location=Split, HR" \
+  -G --data-urlencode "location=Split, Croatia" \
   --data-urlencode "platforms=airbnb" \
   --data-urlencode "limit=5" \
   -H "Authorization: Bearer $STAYINGAPI_KEY" \
@@ -38,7 +38,7 @@ The Airbnb data surface maps to these REST endpoints — each one HTTPS call, re
 - **Price compare** — `GET /v1/price-compare` — Cross-OTA price comparison for one property — the flagship endpoint.
 - **Availability** — `GET /v1/availability` — Day-by-day availability for a known listing over a date window.
 - **Listing** — `GET /v1/listing/{platform}/{id}` — Full listing detail — amenities, photos, host, and optional live price.
-- **Reviews** — `GET /v1/reviews` — Normalized, paginated reviews for one listing.
+- **Reviews** — `GET /v1/reviews` — Normalized reviews for one listing.
 - **Account** — `GET /v1/account` — Check your plan, credit balance and rate limit — programmatically.
 
 Full machine contract: [openapi.json](https://api.stayingapi.com/openapi.json). Per-endpoint references: [`endpoints/`](endpoints/).
@@ -90,11 +90,11 @@ Sign up, verify your email, and your key (stay_live_… for production, stay_tes
 
 ### How do I get Airbnb data in Python?
 
-Call GET /v1/search with requests, or use the SDK — see the Python sample above. Pass platforms=airbnb (or comma-separate platforms for one multi-platform call), your dates, and occupancy; you get back normalized JSON with price, rating, amenities, and host info.
+Call GET /v1/search with requests, or use the SDK (see the Python sample above). Pass platforms=airbnb (or comma-separate platforms for one multi-platform call), your dates, and occupancy; you get back normalized JSON with price and rating. Airbnb search results may not include bedrooms, amenities or host; /v1/listing has the full details.
 
 ### What Airbnb data can I get?
 
-Search results and full listing detail: name, property type, location (lat/lng, city, region, country), guest rating + review count (on Airbnb’s native 5-point scale), bedrooms/bathrooms/occupancy, a normalized amenities list (pool, wifi, sea_view, …), photos, host/superhost info, and live nightly + total price with fee breakdown when you supply dates. Also availability calendars (/v1/availability) and normalized reviews (/v1/reviews).
+Airbnb search results may not include bedrooms, amenities or host; /v1/listing has the full details. Full listing detail: name, property type, location (lat/lng, city, region, country), guest rating + review count (on Airbnb’s native 5-point scale), bedrooms/bathrooms/occupancy, a normalized amenities list (pool, wifi, sea_view, …), photos, host/superhost info, and nightly + total price when you supply dates (plus Booking.com tax amounts where Booking states them). Also availability calendars (/v1/availability) and normalized reviews (/v1/reviews).
 
 ---
 

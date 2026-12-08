@@ -28,7 +28,7 @@ func main() {
 	}
 	u, _ := url.Parse("https://api.stayingapi.com/v1/search")
 	q := u.Query()
-	q.Set("location", "Split, HR")
+	q.Set("location", "Split, Croatia")
 	q.Set("platforms", "airbnb")
 	q.Set("limit", "5")
 	u.RawQuery = q.Encode()

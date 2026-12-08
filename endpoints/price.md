@@ -4,7 +4,7 @@
 
 A real price quote for one listing, for your dates and occupancy.
 
-Quote one listing for specific dates and occupancy. Pass the platform-native platformListingId returned by /v1/search — numeric on Airbnb and Vrbo, a slug string on Booking.com and Google (e.g. "abramovic2") — or a full listing URL. The response is always a real numeric price or a typed error — never a wrong property's price.
+Quote one listing for specific dates and occupancy. Pass the platform-native platformListingId returned by /v1/search — numeric on Airbnb and Vrbo, a slug string on Booking.com and Google (e.g. "abramovic2") — or a full listing URL. On a live key the response is always a real numeric price or a typed error — never a wrong property's price. Note this guarantee covers live calls: sandbox (stay_test_) responses are canned fixtures and may echo a different listing, dates or occupancy than you requested, so do not assert identity against a sandbox response.
 
 ## Example — airbnb
 
@@ -19,7 +19,8 @@ curl -s "https://api.stayingapi.com/v1/v1/price" \
 | Parameter | In | Type | Required | Notes |
 |---|---|---|---|---|
 | `platform` | query | enum | Yes | vrbo | booking | airbnb | google. |
-| `listingId` | query | string | Yes | Platform-native id from /v1/search platformListingId — numeric (Airbnb/Vrbo) or a slug string (Booking.com/Google). Or pass a url. |
+| `listingId` | query | string | Yes | Platform-native id from /v1/search platformListingId — numeric (Airbnb/Vrbo) or a slug string (Booking.com/Google). For Airbnb, a pasted room URL (any Airbnb domain) is also accepted and reduced to the numeric id; anything else non-numeric returns 400 invalid_parameter. For Vrbo, the /v1/search platformListingId (or the search result url) is the most reliable. A vrbo.com listing code or address (e.g. 4844721ha) also works, but our provider first has to translate it into a property id; that step can be rate limited (and some old codes never resolve), returning a retryable failure at no charge. |
+| `country` | query | string | No | ISO-3166 alpha-2 country (e.g. gb). Booking.com: a bare slug (the platformListingId /v1/search returns) is ambiguous across countries, so pass the search result's location.country here — or a "{country}/{slug}" id / the full booking.com/hotel/{country}/{slug}.html URL. Without it a bare Booking slug returns 400 needs_country. Ignored by other platforms. |
 | `checkIn` | query | date | Yes | YYYY-MM-DD; not in the past. |
 | `checkOut` | query | date | Yes | Must be after checkIn. |
 | `adults` | query | integer | No | ≥ 1. |

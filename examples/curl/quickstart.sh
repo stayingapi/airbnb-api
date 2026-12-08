@@ -4,7 +4,7 @@
 set -euo pipefail
 : "${STAYINGAPI_KEY:?Set STAYINGAPI_KEY=stay_...}"
 curl -s "https://api.stayingapi.com/v1/search" \
-  -G --data-urlencode "location=Split, HR" \
+  -G --data-urlencode "location=Split, Croatia" \
   --data-urlencode "platforms=airbnb" \
   --data-urlencode "limit=5" \
   -H "Authorization: Bearer $STAYINGAPI_KEY" \

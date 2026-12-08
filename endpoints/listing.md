@@ -19,7 +19,8 @@ curl -s "https://api.stayingapi.com/v1/v1/listing/airbnb/12345678" \
 | Parameter | In | Type | Required | Notes |
 |---|---|---|---|---|
 | `platform` | path | enum | Yes | vrbo | booking | airbnb | google. |
-| `id` | path | string | Yes | Platform-native listing id (case-sensitive, verbatim from source). |
+| `id` | path | string | Yes | Platform-native listing id (case-sensitive, verbatim from source). A bare booking.com slug needs a country — without one it returns 400 needs_country (booking slugs are not globally unique). For Airbnb, a pasted room URL (any Airbnb domain) is also accepted and reduced to the numeric id; anything else non-numeric returns 400 invalid_parameter. |
+| `country` | query | string | No | ISO-3166 alpha-2 (booking). Disambiguates a bare booking slug without the %2F-encoded /hotel/{cc}/{slug} id — e.g. ?country=co. |
 | `checkIn` | query | date | No | Pairs with checkOut; presence embeds a best-effort live price (may be null; the call still bills). |
 | `checkOut` | query | date | No | Must be after checkIn. |
 | `adults` | query | integer | No | ≥ 1 (only used with dates). |
@@ -43,7 +44,12 @@ curl -s "https://api.stayingapi.com/v1/v1/listing/airbnb/12345678" \
     "amenities": ["pool", "kitchen", "air_conditioning", "wifi"],
     "images": ["https://…"],
     "host": { "name": "Marko", "isSuperhost": false },
-    "price": { "currency": "USD", "nightlyPrice": 303, "totalPrice": 2122, "nights": 7 }
+    "price": { "currency": "USD", "nightlyPrice": 303, "totalPrice": 2122, "nights": 7 },
+    "identity": {
+      "requestedId": "abramovic2",
+      "resolvedId": "abramovic2",
+      "canonicalUrl": "https://www.booking.com/hotel/hr/abramovic2.html"
+    }
   },
   "meta": {
     "requestId": "req_li…",
