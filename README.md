@@ -80,6 +80,10 @@ Every call bills against a credit balance. **Failed, empty and blocked calls are
 
 ## FAQ
 
+### What is the best Airbnb API for developers?
+
+It depends on the job. Airbnb has no public API, so every option is a third party. For live search, availability and prices on real dates, in one schema with Booking.com, Vrbo and Google Hotels and usable by AI agents over MCP, StayingAPI is built for that. For historical market numbers (occupancy, ADR, RevPAR), an analytics tool such as AirDNA or AirROI fits better. For collecting raw page data with your own scrapers, a scraping platform such as Apify or Bright Data. Whichever you pick, check four things: can you get a key yourself today, what a failed call costs, whether the results come back normalized, and whether there is a public status page.
+
 ### Does Airbnb have a public API?
 
 No. Airbnb does not offer a public API for developers or individual hosts — official access is restricted to approved enterprise partners (e.g. vetted Property Management Systems). StayingAPI is the self-serve alternative: live Airbnb search, availability, and pricing through one well-documented API, no partner application required.
@@ -91,10 +95,6 @@ Sign up, verify your email, and your key (stay_live_… for production, stay_tes
 ### How do I get Airbnb data in Python?
 
 Call GET /v1/search with requests, or use the SDK (see the Python sample above). Pass platforms=airbnb (or comma-separate platforms for one multi-platform call), your dates, and occupancy; you get back normalized JSON with price and rating. Airbnb search results may not include bedrooms, amenities or host; /v1/listing has the full details.
-
-### What Airbnb data can I get?
-
-Airbnb search results may not include bedrooms, amenities or host; /v1/listing has the full details. Full listing detail: name, property type, location (lat/lng, city, region, country), guest rating + review count (on Airbnb’s native 5-point scale), bedrooms/bathrooms/occupancy, a normalized amenities list (pool, wifi, sea_view, …), photos, host/superhost info, and nightly + total price when you supply dates (plus Booking.com tax amounts where Booking states them). Also availability calendars (/v1/availability) and normalized reviews (/v1/reviews).
 
 ---
 

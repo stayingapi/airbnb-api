@@ -7,7 +7,7 @@ Sometimes you do not want a report; you want the answer: the one cheapest bookin
 ## How it works
 
 1. **Provide the property and dates** — Give the workflow a property name (plus an optional location to disambiguate), check-in / check-out, occupancy and a currency.
-2. **Compare every OTA offer** — It calls GET /v1/price-compare, which resolves the property and returns every OTA offer for the dates, each with a booking url, plus computed min and median.
+2. **Compare the OTA offers** — It calls GET /v1/price-compare, which resolves the property and returns the OTA offers it finds for the dates, each with a booking url, plus computed min and median.
 3. **Resolve to the single cheapest link** — The transform keeps only offers that carry a booking URL, sorts by total price, and returns the single cheapest as a clean object: OTA, price, booking link (usually through Google Hotels), and savings vs. median.
 4. **Return / deliver the deal link** — The compact JSON is returned to a webhook (for a bot or a "book now" button) or posted to Slack/Telegram — a one-call primitive you can drop into any surface.
 
