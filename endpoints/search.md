@@ -31,7 +31,7 @@ curl -s "https://api.stayingapi.com/v1/v1/search" \
 | `minBedrooms` | query | integer | No | ≥ 0. A result whose bedroom count the platform does not give is kept, not verified, and counted in a bedrooms_unknown warning. |
 | `priceMin` | query | number | No | ≥ 0. Filters the NIGHTLY price, in the request currency. |
 | `priceMax` | query | number | No | ≥ priceMin. Filters the NIGHTLY price, in the request currency. |
-| `minGuestRating` | query | number | No | On a 10-point scale for every platform (a 4.5 / 5 listing counts as 9 / 10, the same scale sort=rating_desc uses). A value of 5 or less is read as out of 5 and doubled (4.5 → 9 / 10), with a min_guest_rating_scaled warning. Results without a rating are removed. |
+| `minGuestRating` | query | number | No | On a 10-point scale for every platform (a 4.5 / 5 listing counts as 9 / 10, the same scale sort=rating_desc uses). A value of 5 or less is read as out of 5 and doubled (4.5 → 9 / 10), with a min_guest_rating_scaled warning. Results without a rating are removed. Vrbo search currently sends no ratings, so minGuestRating removes every Vrbo result (not charged), with a ratings_unavailable warning. |
 | `platforms[]` | query | enum[] | No | Drives fan-out + per-platform billing. Omit to query every enabled platform. |
 | `platform` | query | enum | No | Alias for platforms=<value> when you want exactly one platform. |
 | `limit` | query | integer | No | 1–40 per platform. A 3-platform search with limit=5 can return up to 15 results. One call returns one page; a cursor is a free 400. |

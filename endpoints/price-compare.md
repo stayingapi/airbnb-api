@@ -36,15 +36,17 @@ curl -s "https://api.stayingapi.com/v1/v1/price-compare" \
 ```jsonc
 {
   "data": {
-    "property": "Hotel X, Sibenik",
+    "property": "D-Resort Sibenik, an SLH Hotel",
     "checkIn": "2027-07-13",
     "checkOut": "2027-07-20",
     "currency": "EUR",
-    "min": 2122,
-    "median": 2151,
+    "min": 2335,
+    "median": 2477.5,
     "offers": [
-      { "ota": "booking.com", "totalPrice": 2122, "currency": "EUR", "url": "https://…" },
-      { "ota": "expedia", "totalPrice": 2180, "currency": "EUR", "url": "https://…" }
+      { "ota": "Booking.com", "totalPrice": 2335, "currency": "EUR", "url": "https://…" },
+      { "ota": "mrandmrssmith.com", "totalPrice": 2454, "currency": "EUR", "url": "https://…" },
+      { "ota": "Stayforlong", "totalPrice": 2501, "currency": "EUR", "url": "https://…" },
+      { "ota": "Reserving", "totalPrice": 2591, "currency": "EUR", "url": "https://…" }
     ]
   },
   "meta": {

@@ -34,15 +34,16 @@ curl -s "https://api.stayingapi.com/v1/v1/price" \
 {
   "data": {
     "platform": "booking",
-    "listingId": "abramovic2",
+    "listingId": "andrija",
     "currency": "EUR",
-    "nightlyPrice": 303,
-    "totalPrice": 2122,
-    "fees": { "cleaning": null, "service": null, "taxes": null },
+    "nightlyPrice": 397.32,
+    "totalPrice": 2781.25,
+    "priceBasis": "quoted_total",
+    "fees": { "cleaning": null, "service": null, "taxes": 350.94 },
     "nights": 7,
-    "occupancy": { "adults": 2, "children": 2, "childAges": [8, 13] },
+    "occupancy": { "adults": 2, "children": 0, "childAges": [] },
     "source": "booking",
-    "url": "https://www.booking.com/hotel/hr/abramovic2.html"
+    "url": "https://www.booking.com/hotel/hr/andrija.en-gb.html?…"
   },
   "meta": {
     "requestId": "req_pr…",
