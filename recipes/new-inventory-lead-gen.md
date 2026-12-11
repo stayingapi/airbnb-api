@@ -9,7 +9,7 @@ Fresh inventory is a lead: a new short-term rental appearing in your target mark
 1. **Define the market to watch** — Give the workflow a location (and optional dates, platforms and result limit) — the same inputs you would use for a one-off search, saved as a recurring watch.
 2. **Re-run the search on a schedule** — On each scheduled run it calls GET /v1/search across the requested platforms and merges every match into one normalized Property list.
 3. **Diff against the last run** — The transform compares the result ids against the ids it saw last time (kept in n8n workflow static data) and keeps only the listings that are new — the first run seeds the baseline silently.
-4. **Sync new leads to your CRM or Sheet** — Each new listing is emitted as its own row (platform, name, URL, beds, rating, price; beds are often empty) and appended to a Google Sheet or pushed to your CRM. Swap the delivery node for Slack to get a new-inventory ping instead.
+4. **Sync new leads to your CRM or Sheet** — Each new listing is emitted as its own row (platform, name, URL, beds, rating, price; beds are often empty, and Vrbo rows have no rating) and appended to a Google Sheet or pushed to your CRM. Swap the delivery node for Slack to get a new-inventory ping instead.
 
 ## Get it
 

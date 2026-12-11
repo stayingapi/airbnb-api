@@ -7,7 +7,7 @@ Reputation is spread across platforms and scored on different scales, so problem
 ## How it works
 
 1. **Choose the property to monitor** — Give the workflow a platform and the platform-native listing id (from a prior /v1/search), how many reviews to pull, and a sort order (recent is the default for a reputation watch). For Booking.com, give the id as country/id (for example hr/abramovic2) or add the country: Booking.com ids are not unique across countries.
-2. **Pull the normalized reviews** — It calls GET /v1/reviews, which returns reviews in one schema with each native rating scale preserved and echoed (5 for Airbnb and Vrbo, 10 for Booking.com).
+2. **Pull the normalized reviews** — It calls GET /v1/reviews, which returns reviews in one schema with each native rating scale preserved and echoed (5 for Airbnb, 10 for Booking.com). Vrbo reviews carry no rating, so a Vrbo digest has no average.
 3. **Summarize sentiment and themes** — The agent reads the reviews and writes the summary; the n8n transform aggregates an average on the native scale, a theme-frequency table from the text, and the most recent low ratings — no LLM key needed.
 4. **Deliver the weekly digest** — A reputation digest (average, top themes, recent complaints) is posted to Slack or email on your cadence — swap the last node or add an LLM node for a more narrative write-up.
 
