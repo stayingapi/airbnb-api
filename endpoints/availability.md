@@ -36,8 +36,8 @@ curl -s "https://api.stayingapi.com/v1/v1/availability" \
       "platform": "airbnb",
       "listingId": "42307961",
       "dates": [
-        { "date": "2026-07-13", "available": true, "minNights": 7, "checkIn": true, "checkOut": false, "bookable": true },
-        { "date": "2026-07-14", "available": true, "minNights": 7, "checkIn": false, "checkOut": false, "bookable": true }
+        { "date": "2027-07-13", "available": true, "minNights": 7, "checkIn": true, "checkOut": false, "bookable": true },
+        { "date": "2027-07-14", "available": true, "minNights": 7, "checkIn": false, "checkOut": false, "bookable": true }
       ]
     }
   ],

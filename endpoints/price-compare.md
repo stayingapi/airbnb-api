@@ -37,8 +37,8 @@ curl -s "https://api.stayingapi.com/v1/v1/price-compare" \
 {
   "data": {
     "property": "Hotel X, Sibenik",
-    "checkIn": "2026-07-13",
-    "checkOut": "2026-07-20",
+    "checkIn": "2027-07-13",
+    "checkOut": "2027-07-20",
     "currency": "EUR",
     "min": 2122,
     "median": 2151,
