@@ -6,9 +6,9 @@ StayingAPI is a hotel and vacation rental data API for apps and AI agents.
 
 **[Get a free API key →](https://stayingapi.com/signup)** — free tier, no credit card.
 
-Airbnb has no public API. StayingAPI gives you live Airbnb search, availability, and pricing — in the same schema as Booking.com, Vrbo, and Google Hotels. One call, every platform.
+Airbnb has no public API. StayingAPI gives you live Airbnb search, availability and pricing, in the same schema as Booking.com, Vrbo, Google Hotels and Expedia. One call, every platform you name.
 
-This repository is a resource hub for the modern **Airbnb API**: REST endpoints, working code samples in six languages, and recipes you can copy in under five minutes. It is not a maintained SDK (the official typed client is [`@stayingapi/sdk`](https://stayingapi.com/docs/sdk)) — it is a curated set of examples and references that match the machine contract at [openapi.json](https://api.stayingapi.com/openapi.json). Every response is the same unified schema across Airbnb, Booking.com, Vrbo and Google Hotels, so one integration covers them all.
+This repository is a resource hub for the modern **Airbnb API**: REST endpoints, working code samples in six languages, and recipes you can copy in under five minutes. It is not a maintained SDK (the official typed client is [`@stayingapi/sdk`](https://stayingapi.com/docs/sdk)) — it is a curated set of examples and references that match the machine contract at [openapi.json](https://api.stayingapi.com/openapi.json). Every response is the same unified schema across Airbnb, Booking.com, Vrbo, Google Hotels and Expedia, so one integration covers them all. A search only includes Expedia when platforms names it.
 
 `Public status page` · `Failed calls cost 0 credits` · `Native MCP for AI agents` · `One unified schema`
 
@@ -55,7 +55,7 @@ Full machine contract: [openapi.json](https://api.stayingapi.com/openapi.json). 
 - **Dynamic & competitive pricing** — Benchmark a host’s nightly price against comparable Airbnb, Vrbo, and hotel inventory for the same dates; feed a pricing engine that doesn’t guess.
 - **Host & portfolio benchmarking** — Track a portfolio’s listings against the local competitive set — rating, amenities, price, availability — in one normalized feed.
 - **Availability monitoring & price-drop alerts** — Poll /v1/availability for a property and date range; fire a Slack, email, or Telegram alert on a change or a price drop — shippable from /workflows in minutes.
-- **Cross-platform price comparison** — Instead of checking availability by hand on four sites, run one /v1/search across Airbnb, Booking.com, Vrbo and Google Hotels and compare the results in one schema. The [Vrbo API](https://stayingapi.com/vrbo-api), [Booking.com API](https://stayingapi.com/booking-com-api) and [Google Hotels API](https://stayingapi.com/google-hotel-api) pages show what each of the other three returns.
+- **Cross-platform price comparison** — Instead of checking availability by hand on five sites, run one /v1/search across Airbnb, Booking.com, Vrbo, Google Hotels and Expedia (add expedia to platforms) and compare the results in one schema. The [Vrbo API](https://stayingapi.com/vrbo-api), [Booking.com API](https://stayingapi.com/booking-com-api), [Google Hotels API](https://stayingapi.com/google-hotel-api) and [Expedia API](https://stayingapi.com/expedia-api) pages show what each of the other four returns.
 - **Travel-planning & sourcing agents** — Give your AI agent a dependable accommodation tool: “villa with a pool near Šibenik, July 13–20, 2 adults + 2 kids” → real, normalized results via the native MCP server.
 
 ---
@@ -84,7 +84,7 @@ Every call bills against a credit balance. **Failed, empty and blocked calls are
 
 ### What is the best Airbnb API for developers?
 
-It depends on the job. Airbnb has no public API, so every option is a third party. For live search, availability and prices on real dates, in one schema with Booking.com, Vrbo and Google Hotels and usable by AI agents over MCP, StayingAPI is built for that. For historical market numbers (occupancy, ADR, RevPAR), an analytics tool such as AirDNA or AirROI fits better. For collecting raw page data with your own scrapers, a scraping platform such as Apify or Bright Data. Whichever you pick, check four things: can you get a key yourself today, what a failed call costs, whether the results come back normalized, and whether there is a public status page.
+It depends on the job. Airbnb has no public API, so every option is a third party. For live search, availability and prices on real dates, in one schema with Booking.com, Vrbo, Google Hotels and Expedia and usable by AI agents over MCP, StayingAPI is built for that. For historical market numbers (occupancy, ADR, RevPAR), an analytics tool such as AirDNA or AirROI fits better. For collecting raw page data with your own scrapers, a scraping platform such as Apify or Bright Data. Whichever you pick, check four things: can you get a key yourself today, what a failed call costs, whether the results come back normalized, and whether there is a public status page.
 
 ### Does Airbnb have a public API?
 
@@ -102,7 +102,7 @@ Call GET /v1/search with requests, or use the SDK (see the Python sample above).
 
 ## Related repositories
 
-Part of the StayingAPI open resource set — one unified accommodation-data API across Airbnb, Booking.com, Vrbo and Google Hotels, with a REST API, a native MCP server, and importable workflows.
+Part of the StayingAPI open resource set: one accommodation-data API across Airbnb, Booking.com, Vrbo, Google Hotels and Expedia (a search only includes Expedia when platforms names it), with a REST API, a native MCP server and importable workflows.
 
 - [booking-com-api](https://github.com/stayingapi/booking-com-api)
 - [vrbo-api](https://github.com/stayingapi/vrbo-api)
@@ -123,6 +123,6 @@ Part of the StayingAPI open resource set — one unified accommodation-data API 
 
 **Get your free key — no card → <https://stayingapi.com/signup>** · [Docs](https://stayingapi.com/docs) · [Pricing](https://stayingapi.com/pricing) · [Status](https://status.stayingapi.com)
 
-Built with [StayingAPI](https://stayingapi.com) — trusted, ToS-clean, real-time accommodation data across Airbnb, Booking.com, Vrbo and Google Hotels, normalized to one schema. REST + a native MCP server.
+Built with [StayingAPI](https://stayingapi.com): live accommodation data across Airbnb, Booking.com, Vrbo, Google Hotels and Expedia, normalized to one schema. REST + a native MCP server.
 
 > StayingAPI is an independent service and is not affiliated with or endorsed by Airbnb. Platform names are trademarks of their respective owners.
