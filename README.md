@@ -1,6 +1,6 @@
 <!-- generated: DO NOT EDIT BY HAND — produced by apps/web/scripts/export-github-repos.ts from content/platforms/airbnb-api.ts. Edit the config + re-run. -->
 
-# Airbnb API — search, availability & price data in one schema (2026)
+# Airbnb API — search, availability & price data in one schema
 
 StayingAPI is a hotel and vacation rental data API for apps and AI agents.
 
@@ -8,26 +8,99 @@ StayingAPI is a hotel and vacation rental data API for apps and AI agents.
 
 Airbnb has no public API. StayingAPI gives you live Airbnb search, availability and pricing, in the same schema as Booking.com, Vrbo, Google Hotels and Expedia. One call, every platform you name.
 
-This repository is a resource hub for the modern **Airbnb API**: REST endpoints, working code samples in six languages, and recipes you can copy in under five minutes. It is not a maintained SDK (the official typed client is [`@stayingapi/sdk`](https://stayingapi.com/docs/sdk)) — it is a curated set of examples and references that match the machine contract at [openapi.json](https://api.stayingapi.com/openapi.json). Every response is the same unified schema across Airbnb, Booking.com, Vrbo, Google Hotels and Expedia, so one integration covers them all. A search only includes Expedia when platforms names it.
-
 `Public status page` · `Failed calls cost 0 credits` · `Native MCP for AI agents` · `One unified schema`
 
 ---
 
 ## Quick start
 
-Search live Airbnb stays with one HTTPS call — a bearer token, no SDK, no partner approval.
+Search returns prices only for dates, so this command asks for the week that starts 30 days from today. [Sign up](https://stayingapi.com/signup) for a free key and set `STAYINGAPI_KEY` first.
 
 ```bash
+day() { date -v+"$1"d +%F 2>/dev/null || date -d "+$1 days" +%F; }
 curl -s "https://api.stayingapi.com/v1/search" \
   -G --data-urlencode "location=Split, Croatia" \
   --data-urlencode "platforms=airbnb" \
+  --data-urlencode "checkIn=$(day 30)" \
+  --data-urlencode "checkOut=$(day 37)" \
   --data-urlencode "limit=5" \
-  -H "Authorization: Bearer $STAYINGAPI_KEY" \
-  | jq '.data[] | {platform, name, price}'
+  -H "Authorization: Bearer $STAYINGAPI_KEY"
 ```
 
-You get back the unified `{ "data": [...], "meta": {...} }` envelope. [Sign up](https://stayingapi.com/signup) for a free key, set `STAYINGAPI_KEY`, and the request runs as-is. Prefer to try before signing up? A `stay_test_` sandbox key returns deterministic fixtures at **zero cost**.
+One stay from the answer, shortened (sample data):
+
+```json
+{ "platform": "airbnb", "platformListingId": "42307961",
+  "name": "Seafront villa near Sibenik with pool", "propertyType": "villa",
+  "location": { "city": "Sibenik", "lat": 43.727, "lng": 15.905 },
+  "guestRating": 4.92, "ratingScale": 5, "reviewCount": 86,
+  "price": { "totalPrice": 2625, "nightlyPrice": 375, "nights": 7, "currency": "EUR" } }
+```
+
+A live call that needs more than about 8 seconds answers `202` with a `jobId` instead. Ask for that job, which is free, until its `status` is `completed`. The stays are then in `data.result`. It can take several minutes.
+
+```bash
+curl -s "https://api.stayingapi.com/v1/jobs/YOUR_JOB_ID" \
+  -H "Authorization: Bearer $STAYINGAPI_KEY"
+```
+
+A `stay_test_` key answers at once with sample stays and costs nothing. In TypeScript, [`@stayingapi/sdk`](https://stayingapi.com/docs/sdk) does the waiting.
+
+## How to get Airbnb listing data, prices and availability in Python
+
+This searches Airbnb, then reads the first stay's details, price and calendar, and waits for slow answers. Run `pip install requests` first.
+
+```python
+import os, time, requests
+from datetime import date, timedelta
+
+API = "https://api.stayingapi.com"
+HEADERS = {"Authorization": f"Bearer {os.environ['STAYINGAPI_KEY']}"}
+START, END = [(date.today() + timedelta(days=n)).isoformat() for n in (30, 37)]
+
+def call(path, params=None):
+    for _ in range(200):  # a slow answer is a job: ask for it until it is done (free)
+        resp = requests.get(API + path, headers=HEADERS, params=params, timeout=60)
+        if resp.status_code != 429:
+            if not resp.ok:
+                raise RuntimeError(f"HTTP {resp.status_code}: {resp.text}")
+            body = resp.json()
+            data = body["data"]
+            if "jobId" not in data:
+                return body
+            if data["status"] == "completed":
+                return {"data": data["result"], "meta": body["meta"]}
+            if data["status"] == "failed":
+                raise RuntimeError(data["error"]["message"])
+            path, params = data["pollUrl"], None
+        wait = resp.headers.get("Retry-After", "")
+        time.sleep(int(wait) if wait.isdigit() and int(wait) else 5)
+    raise TimeoutError("still running, try again later")
+
+stays = call("/v1/search", {"location": "Split, Croatia", "platforms": "airbnb", "checkIn": START, "checkOut": END, "limit": 5})["data"]
+for stay in stays:
+    print(stay["platformListingId"], stay["name"], (stay.get("price") or {}).get("totalPrice"))
+
+for stay in stays[:1]:  # one listing's details, price and calendar
+    listing = {"platform": "airbnb", "listingId": stay["platformListingId"]}
+    details = call(f"/v1/listing/airbnb/{stay['platformListingId']}")["data"]
+    print(details["name"], "| bedrooms:", details["bedrooms"], "| rating:", details["guestRating"])
+    price = call("/v1/price", {**listing, "checkIn": START, "checkOut": END, "adults": 2})
+    print(price["data"]["totalPrice"], price["data"]["currency"], [w["code"] for w in price["meta"].get("warnings", [])])
+    for calendar in call("/v1/availability", {**listing, "startDate": START, "endDate": END})["data"]:
+        print("open nights:", [day["date"] for day in calendar["dates"] if day["available"]])
+```
+
+The brackets after the price hold any warnings. `price_may_exclude_taxes` means Airbnb showed that price before tax.
+
+## Ways to get Airbnb data by API
+
+| Route | What it's for |
+|---|---|
+| Airbnb's own API | Approved partners, such as property management systems |
+| Historical analytics APIs | Past occupancy, average daily rate and revenue for a market |
+| Scraping platforms | Raw page data, collected with scrapers you choose and run |
+| StayingAPI | Live Airbnb listings, prices and availability on the dates you ask for, in one schema with Booking.com, Vrbo, Google Hotels and Expedia. Read-only, with no partner approval |
 
 ---
 
@@ -76,7 +149,7 @@ Ready-made automations built on Airbnb data — importable n8n workflows and por
 
 ## Pricing & credits
 
-Every call bills against a credit balance. **Failed, empty and blocked calls are never billed**, and `stay_test_` sandbox calls are always free. The exact, current per-endpoint costs live on the [pricing page](https://stayingapi.com/pricing) and in the machine-readable [openapi.json](https://api.stayingapi.com/openapi.json) — this repo stays number-free so it never drifts.
+You start with 300 free credits (one per person), with a fair-use limit on live calls. Verify your email to unlock live credits. Failed, empty and blocked calls cost 0 credits, and so do a `429` and checking a job. `stay_test_` sandbox calls are always free. Plans and the cost of each call are on the [pricing page](https://stayingapi.com/pricing).
 
 ---
 
@@ -96,7 +169,7 @@ Sign up, verify your email, and your key (stay_live_… for production, stay_tes
 
 ### How do I get Airbnb data in Python?
 
-Call GET /v1/search with requests, or use the SDK (see the Python sample above). Pass platforms=airbnb (or comma-separate platforms for one multi-platform call), your dates, and occupancy; you get back normalized JSON with price and rating. Airbnb search results may not include bedrooms, amenities or host; /v1/listing has the full details.
+Call GET /v1/search with requests. The [Python example](#how-to-get-airbnb-listing-data-prices-and-availability-in-python) above does it and also reads a listing's details, price and calendar. A shorter script is in [examples/python](examples/python/). Pass platforms=airbnb (or comma-separate platforms for one multi-platform call), your dates, and occupancy; you get back normalized JSON with price and rating. Airbnb search results may not include bedrooms, amenities or host; /v1/listing has the full details.
 
 ---
 
